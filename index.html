@@ -7,148 +7,169 @@
 
     <title>Jamila Rhyza D. Gaspar | Portfolio</title>
 
+    <!-- INTRO DETECTION -->
+    <script>
+    (function () {
+        const page = window.location.pathname.split("/").pop() || "index.html";
+        const isHome = page.toLowerCase() === "index.html";
+
+        const navigation = performance.getEntriesByType("navigation")[0];
+        const isReload = navigation && navigation.type === "reload";
+
+        const skipIntro =
+            sessionStorage.getItem("skipHomeIntro") === "true";
+
+        // Clear navigation flag
+        sessionStorage.removeItem("skipHomeIntro");
+
+        // First open or refresh Home only
+        if (isHome && !skipIntro) {
+            if (!sessionStorage.getItem("portfolioVisited") || isReload) {
+                document.documentElement.classList.add("intro-active");
+            }
+        }
+
+        sessionStorage.setItem("portfolioVisited", "true");
+    })();
+    </script>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
+    <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
+    <!-- FONT AWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <script>
-        document.documentElement.classList.add("intro-active");
-    </script>
 </head>
 
 <body>
 
-<!-- INTRO LOADER -->
-<div class="intro" id="intro" aria-hidden="true">
-    <span class="intro-logo" id="introLogo">JRG<span>.</span></span>
-</div>
+    <!-- INTRO LOADER -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <span class="intro-logo" id="introLogo">JRG<span>.</span></span>
+    </div>
 
-<!-- HEADER -->
-<header class="header">
+    <!-- HEADER -->
+    <header class="header">
 
-    <a  href="index.html" class="logo">JRG<span>.</span></a>
+        <a href="index.html" class="logo">JRG<span>.</span></a>
 
-    <button class="menu-toggle" id="menuToggle"
-            aria-label="Open navigation"
-            aria-expanded="false">
-        <i class="fas fa-bars"></i>
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="education.html" class="nav-link">Education</a>
+            <a href="skills.html" class="nav-link">Skills</a>
+            <a href="projects.html" class="nav-link">Projects</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- HOME SECTION -->
+    <section class="home" id="home">
+
+        <div class="home-content reveal">
+
+            <p class="subtitle">
+                WELCOME TO MY PERSONAL PORTFOLIO
+            </p>
+
+            <h1>
+                Hi, I'm <span>Jamila Rhyza</span>
+            </h1>
+
+            <h2>
+                Student & Aspiring Web Developer
+            </h2>
+
+            <p class="description">
+                I am a Bachelor of Science in Information
+                Technology student passionate about technology,
+                creativity, and learning how to build beautiful
+                and functional websites.
+            </p>
+
+            <div class="home-buttons">
+                <a href="about.html" class="btn">
+                    Discover More
+                </a>
+
+                <a href="contact.html" class="btn btn-outline">
+                    Contact Me
+                </a>
+            </div>
+
+            <!-- SOCIAL MEDIA -->
+            <div class="social-icons">
+
+                <a href="https://www.facebook.com/profile.php?id=100088527982168"
+                   target="_blank" rel="noopener">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.instagram.com/jamila.diano?vrfl=M3N6bXZkcHkwMXg1"
+                   target="_blank" rel="noopener">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="mailto:gasparjamila25@gmail.com">
+                    <i class="fas fa-envelope"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PROFILE IMAGE -->
+        <div class="home-image reveal">
+
+            <div class="image-frame">
+                <img
+                    src="./Professional Portrait with Gold Pendant.png"
+                    alt="Jamila Rhyza D. Gaspar"
+                >
+            </div>
+
+            <div class="image-decoration"></div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="index.html" class="footer-logo">
+            JRG.
+        </a>
+
+        <p>
+            Designed and Developed by Jamila Rhyza D. Gaspar
+        </p>
+
+        <p>
+            © 2026 All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
     </button>
 
-    <nav class="navbar" id="navbar">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="education.html" class="nav-link">Education</a>
-        <a href="skills.html" class="nav-link">Skills</a>
-        <a href="projects.html" class="nav-link">Projects</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-    </nav>
-
-</header>
-
-<!-- HOME SECTION -->
-<section class="home" id="home">
-
-    <!-- HOME CONTENT -->
-    <div class="home-content reveal">
-
-        <p class="subtitle">
-            WELCOME TO MY PERSONAL PORTFOLIO
-        </p>
-
-        <h1>
-            Hi, I'm <span>Jamila Rhyza</span>
-        </h1>
-
-        <h2>
-            Student & Aspiring Web Developer
-        </h2>
-
-        <p class="description">
-            I am a Bachelor of Science in Information
-            Technology student passionate about technology,
-            creativity, and learning how to build beautiful
-            and functional websites.
-        </p>
-
-        <!-- BUTTONS -->
-        <div class="home-buttons">
-            <a href="about.html" class="btn">
-                Discover More
-            </a>
-
-            <a href="contact.html" class="btn btn-outline">
-                Contact Me
-            </a>
-        </div>
-
-        <!-- SOCIAL MEDIA -->
-        <div class="social-icons">
-
-            <a href="https://www.facebook.com/profile.php?id=100088527982168"
-               target="_blank" rel="noopener">
-                <i class="fab fa-facebook-f"></i>
-            </a>
-
-            <a href="https://www.instagram.com/jamila.diano?vrfl=M3N6bXZkcHkwMXg1"
-               target="_blank" rel="noopener">
-                <i class="fab fa-instagram"></i>
-            </a>
-
-            <a href="mailto:gasparjamila25@gmail.com">
-                <i class="fas fa-envelope"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-    <!-- PROFILE IMAGE -->
-    <div class="home-image reveal">
-
-        <div class="image-frame">
-
-            <img
-                src="./Professional Portrait with Gold Pendant.png"
-                alt="Jamila Rhyza D. Gaspar"
-            >
-
-        </div>
-
-        <div class="image-decoration"></div>
-
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer>
-
-    <a href="index.html" class="footer-logo">
-        JRG.
-    </a>
-
-    <p>
-        Designed and Developed by Jamila Rhyza D. Gaspar
-    </p>
-
-    <p>
-        © 2026 All Rights Reserved.
-    </p>
-
-</footer>
-
-<!-- BACK TO TOP -->
-<button id="backToTop" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
-</button>
-
-<!-- JAVASCRIPT -->
-<script src="gaspar.js"></script>
+    <!-- JAVASCRIPT -->
+    <script src="gaspar.js"></script>
 
 </body>
 </html>

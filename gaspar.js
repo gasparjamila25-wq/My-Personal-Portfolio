@@ -33,6 +33,23 @@ navLinks.forEach(link => {
 });
 
 // =====================================
+// PREVENT INTRO WHEN CLICKING HOME
+// =====================================
+navLinks.forEach(link => {
+    const href = link.getAttribute("href");
+
+    if (!href) return;
+
+    const target = href.split("/").pop().toLowerCase();
+
+    if (target === "index.html" || target === "") {
+        link.addEventListener("click", function () {
+            sessionStorage.setItem("skipHomeIntro", "true");
+        });
+    }
+});
+
+// =====================================
 // MOBILE NAVIGATION
 // =====================================
 if (menuToggle && navbar) {
@@ -142,12 +159,11 @@ if (backToTop) {
 
     if (!intro || !introLogo || !headerLogo) return;
 
-    // Skip intro if it was already shown this session
+    // Skip intro if not activated
     if (!root.classList.contains("intro-active")) {
         intro.remove();
         return;
     }
-
 
     let finished = false;
 
@@ -169,7 +185,6 @@ if (backToTop) {
     // =================================
     // INTRO TIMING
     // =================================
-
     const LETTER_STEP = 75;
     const LETTER_DURATION = 550;
 
@@ -182,7 +197,6 @@ if (backToTop) {
     // =================================
     // NAME PARTS
     // =================================
-
     const parts = [
         { initial: "J", rest: "amila " },
         { initial: "R", rest: "hyza D. " },
@@ -247,10 +261,8 @@ if (backToTop) {
     // =================================
     // PREPARE INTRO MEASUREMENTS
     // =================================
-
     function prepareIntro() {
 
-        // Measure each full-name section
         restElements.forEach(el => {
 
             el.style.width = "auto";
@@ -261,7 +273,6 @@ if (backToTop) {
             el.style.setProperty("--w", width + "px");
         });
 
-        // Temporarily make the dot measurable
         dot.style.width = "auto";
         dot.style.opacity = "1";
 
@@ -271,7 +282,6 @@ if (backToTop) {
         dot.style.opacity = "0";
         dot.style.setProperty("--w", dotWidth + "px");
 
-        // Measure the full name
         const fullWidth = introLogo.getBoundingClientRect().width;
 
         const scale = Math.min(
@@ -290,42 +300,28 @@ if (backToTop) {
     // =================================
     // START INTRO
     // =================================
-
     function startIntro() {
 
         prepareIntro();
 
-        // Make the full name visible
         requestAnimationFrame(() => {
             introLogo.classList.add("ready");
         });
 
-        // Wait until every letter has appeared
         const lettersDone =
             150 +
             (totalLetters - 1) * LETTER_STEP +
             LETTER_DURATION;
 
-        // =================================
         // STEP 1: SHOW FULL NAME
-        // =================================
-
         const collapseAt = lettersDone + HOLD_FULL_NAME;
 
-        // =================================
         // STEP 2: COLLAPSE INTO JRG.
-        // =================================
-
         setTimeout(() => {
-
             introLogo.classList.add("collapse");
-
         }, collapseAt);
 
-        // =================================
         // STEP 3: MOVE JRG. TO HEADER
-        // =================================
-
         const flyAt =
             collapseAt +
             COLLAPSE_TIME +
@@ -347,11 +343,9 @@ if (backToTop) {
                 return;
             }
 
-            // Calculate current and target scales
             const currentScale = currentRect.width / baseWidth;
             const targetScale = targetRect.width / baseWidth;
 
-            // Set starting position without a visual jump
             introLogo.style.transition = "none";
             introLogo.style.left = currentRect.left + "px";
             introLogo.style.top = currentRect.top + "px";
@@ -360,10 +354,8 @@ if (backToTop) {
             introLogo.style.transform =
                 `scale(${currentScale})`;
 
-            // Force browser to apply starting position
             introLogo.offsetWidth;
 
-            // Animate toward the header logo
             introLogo.style.transition =
                 `left ${FLY_TIME}ms cubic-bezier(.45, 0, .2, 1),
                  top ${FLY_TIME}ms cubic-bezier(.45, 0, .2, 1),
@@ -376,14 +368,9 @@ if (backToTop) {
 
                 introLogo.style.transform =
                     `scale(${targetScale})`;
-
             });
 
-            // =================================
             // STEP 4: SHOW HOME PAGE
-            // Only after the logo reaches header
-            // =================================
-
             setTimeout(() => {
 
                 intro.classList.add("fade");
